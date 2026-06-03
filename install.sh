@@ -9,18 +9,32 @@ sudo dnf install -y fastfetch
 // Git 
 sudo dnf install -y git
 // fish 
+
+sudo dnf config-manager addrepo \
+  --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo
+  
+  
+sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+
+sudo usermod -aG docker $USER
+
+
 sudo dnf install -y fish
 sudo dnf install util-linux-user
 chsh -s /usr/bin/fish
 curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install | fish
-omf install bobthefish
+curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher
+fisher install pure-fish/pure
+fisher install jorgebucaran/nvm.fish
 
-// Node npm
-sudo dnf install -y nodejs npm  
+nvm install 24
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
 // bun
 curl -fsSL https://bun.sh/install | bash
-echo "# Add Bun to PATH if installed          python3
+echo "# Add Bun to PATH if installed          
+     python3
      if test -d $HOME/.bun/bin
          set -gx PATH $HOME/.bun/bin $PATH
      end
@@ -30,10 +44,6 @@ bun completions > ~/.config/fish/completions/bun.fish
 // Python
 sudo dnf install -y python3 python3-pip
 
-// Poetry
-curl -sSL https://install.python-poetry.org | python3 -
-poetry completions fish > ~/.config/fish/completions/poetry.fish
-
 // VsCode
 
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
@@ -41,7 +51,4 @@ echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com
 
 dnf check-update
 sudo dnf install code # or code-insiders
-
-// Docker
-sudo dnf install docker
-sudo systemctl start docker
+dy
