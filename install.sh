@@ -19,6 +19,13 @@ sudo systemctl enable --now docker
 
 sudo usermod -aG docker $USER
 
+sudo mkdir -p /etc/systemd/system/docker.service.d && 
+printf '[Service]\nEnvironment="HTTP_PROXY=http://127.0.0.1:2080"\nEnvironment="HTTPS_PROXY=http://127.0.0.1:2080"\nEnvironment="NO_PROXY=localhost,127.0.0.1,::1"\n' | 
+sudo tee /etc/systemd/system/docker.service.d/http-proxy.conf > /dev/null && 
+sudo systemctl daemon-reload && 
+sudo systemctl restart docker
+
+
 sudo dnf install util-linux-user
 
 sudo dnf install -y fish
