@@ -59,3 +59,8 @@ sudo dnf install code # or code-insiders
 
 
 sudo dnf install make
+
+// K6
+sudo dnf install https://dl.k6.io/rpm/repo.rpm
+sudo dnf install k6
+
