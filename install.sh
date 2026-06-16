@@ -19,9 +19,9 @@ sudo systemctl enable --now docker
 
 sudo usermod -aG docker $USER
 
+sudo dnf install util-linux-user
 
 sudo dnf install -y fish
-sudo dnf install util-linux-user
 chsh -s /usr/bin/fish
 curl https://raw.githubusercontent.com/oh-my-fish/oh-my-fish/master/bin/install | fish
 curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher
@@ -47,6 +47,11 @@ sudo dnf install -y python3 python3-pip
 // VsCode
 
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+
+// ИЛИ
+curl -x http://127.0.0.1:2080 -O https://packages.microsoft.com/keys/microsoft.asc
+sudo rpm --import microsoft.asc
+
 echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
 
 dnf check-update
